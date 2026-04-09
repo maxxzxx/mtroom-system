@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS meeting_room_repair (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  room_id BIGINT NOT NULL COMMENT '会议室ID',
+  room_name VARCHAR(100) NOT NULL COMMENT '会议室名称快照',
+  reporter_id BIGINT NOT NULL COMMENT '报修人ID',
+  reporter_name VARCHAR(100) NOT NULL COMMENT '报修人姓名',
+  contact_phone VARCHAR(30) NULL COMMENT '联系电话',
+  issue_type VARCHAR(50) NOT NULL COMMENT '问题类型',
+  description VARCHAR(1000) NOT NULL COMMENT '报修说明',
+  status VARCHAR(20) NOT NULL DEFAULT 'PENDING' COMMENT '状态：PENDING/PROCESSING/RESOLVED/REJECTED',
+  handled_by BIGINT NULL COMMENT '处理人ID',
+  handled_by_name VARCHAR(100) NULL COMMENT '处理人姓名',
+  handle_remark VARCHAR(1000) NULL COMMENT '处理备注',
+  handled_at DATETIME NULL COMMENT '处理时间',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  KEY idx_mrr_room_id (room_id),
+  KEY idx_mrr_reporter_id (reporter_id),
+  KEY idx_mrr_status (status),
+  KEY idx_mrr_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='会议室报修表';

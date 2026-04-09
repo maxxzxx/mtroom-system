@@ -1,0 +1,3 @@
+app:
+  upload:
+    base-dir: ${APP_UPLOAD_BASE_DIR:/data/mtroom/uploads}
